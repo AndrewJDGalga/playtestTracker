@@ -1,0 +1,28 @@
+import { expect } from 'chai';
+import { Database } from 'node:sqlite';
+import { createGame, getGameByName } from '../../src/models/sessions';
+
+describe('getGameByName', ()=>{
+    let db;
+    beforeEach(()=>{
+        db = new Database(':memory');
+        db.exec(`
+            create table if not exists games
+            (
+                id      integer primary key autoincrement,
+                name    text not null,
+                version real not null
+            );
+        `);
+    });
+
+    it('returns the maching game when exists', ()=>{
+        let gameName = 'Test Game';
+
+        db.prepare('insert into games (name, version) values (?,?)').run(gameName, 0.1);
+
+        const res = getGameByName(db, gameName);
+        expect(res).to.not.be.undefined;
+        expect(res.name).to.equal(gameName);
+    });
+});
