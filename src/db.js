@@ -2,6 +2,8 @@ import { Database } from 'node:sqlite';
 
 const db = new Database('playtests.db');
 
+db.exec('pragma foreign_keys = ON');
+
 //init --games before sessions so 1 statement
 db.exec(`
     create table if not exists games
