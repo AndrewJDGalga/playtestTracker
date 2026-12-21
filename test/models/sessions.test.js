@@ -1,11 +1,12 @@
 import { expect } from 'chai';
 import { Database } from 'node:sqlite';
-import { createGame, getGameByName } from '../../src/models/sessions';
+import { createGame, getGameByName } from '../../src/models/sessions.js';
 
 describe('getGameByName', ()=>{
     let db;
+
     beforeEach(()=>{
-        db = new Database(':memory');
+        db = new Database(':memory:');
         db.exec(`
             create table if not exists games
             (
