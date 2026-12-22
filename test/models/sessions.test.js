@@ -3,8 +3,24 @@ import { Database } from 'node:sqlite';
 import { createGame, getGameByName } from '../../src/models/sessions.js';
 
 describe('createGame', ()=>{
-    
-    //it()
+    let db;
+    beforeEach(()=>{
+        db = new Database(':memory:');
+        db.exec(`
+            create table if not exists games
+            (
+                id      integer primary key autoincrement,
+                name    text not null unique,
+                version real not null
+            );
+        `);
+    });
+
+    it('returns the new entry', ()=>{
+        const res = createGame(db, "Some Game", 1.0);
+        expect(res).to.not.be.undefined;
+        expect(res.name).to.equal("Some Game");
+    });
 });
 
 describe('getGameByName', ()=>{
@@ -16,7 +32,7 @@ describe('getGameByName', ()=>{
             create table if not exists games
             (
                 id      integer primary key autoincrement,
-                name    text not null,
+                name    text not null unique,
                 version real not null
             );
         `);

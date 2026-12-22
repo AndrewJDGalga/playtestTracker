@@ -9,7 +9,7 @@ db.exec(`
     create table if not exists games
     (
         id      integer primary key autoincrement,
-        name    text not null,
+        name    text not null unique,
         version real not null
     );
     create table if not exists sessions
