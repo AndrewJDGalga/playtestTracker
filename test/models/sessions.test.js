@@ -2,6 +2,11 @@ import { expect } from 'chai';
 import { Database } from 'node:sqlite';
 import { createGame, getGameByName } from '../../src/models/sessions.js';
 
+describe('createGame', ()=>{
+    
+    //it()
+});
+
 describe('getGameByName', ()=>{
     let db;
 
@@ -25,5 +30,10 @@ describe('getGameByName', ()=>{
         const res = getGameByName(db, gameName);
         expect(res).to.not.be.undefined;
         expect(res.name).to.equal(gameName);
+    });
+
+    it('returns undefined when no match', ()=>{
+        const res = getGameByName(db, "Doesn't Exist");
+        expect(res).to.be.undefined;
     });
 });
